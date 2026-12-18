@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:peoplepilot_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+peoplepilot:
+  openapi:
+    enabled: false
+  ai:
+    service-url: http://localhost:8001
+    service-token: test-ai-service-token-12345
+  mcp:
+    service-token: test-mcp-service-token-12345
+  seed:
+    demo-enabled: false
+  storage:
+    local-dir: ${java.io.tmpdir}/peoplepilot-test-storage
+  jwt:
+    secret: test-only-peoplepilot-jwt-secret-key-at-least-32-bytes-long-12345
+    access-expiration-ms: 900000
+    refresh-expiration-ms: 604800000

@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/peoplepilot-dev;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+peoplepilot:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-change-in-production-peoplepilot-jwt-secret-key-256bit-minimum}
+  openapi:
+    enabled: true
+  ai:
+    service-url: ${AI_SERVICE_URL:http://localhost:8001}
+    service-token: ${AI_SERVICE_TOKEN:dev-only-ai-service-token-change-in-prod}
+  mcp:
+    service-token: ${MCP_SERVICE_TOKEN:dev-only-mcp-service-token-change-in-prod}
+  seed:
+    demo-enabled: true
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

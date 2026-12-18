@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:peoplepilot}
+    driver-class-name: org.postgresql.Driver
+    username: ${POSTGRES_USER:peoplepilot}
+    password: ${POSTGRES_PASSWORD:change_me_local_postgres_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+peoplepilot:
+  seed:
+    demo-enabled: ${DEMO_SEED_ENABLED:false}

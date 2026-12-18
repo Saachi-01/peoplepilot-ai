@@ -1,0 +1,9 @@
+package com.peoplepilot.approvals;
+
+public enum ApprovalActionType {
+    OFFBOARDING_ACCOUNT_DEACTIVATION,
+    OFFBOARDING_FINAL_CLEARANCE,
+    DOCUMENT_STATUS_OVERRIDE,
+    EMPLOYEE_STATUS_OVERRIDE,
+    EXTERNAL_EMAIL_SEND
+}
